@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthApp — Your Personal Wellness Coach</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   '#8B5CF6',
+            secondary: '#C4B5FD',
+            cta:       '#10B981',
+            bg:        '#FAF5FF',
+            ink:       '#4C1D95',
+          },
+          fontFamily: {
+            heading: ['Lora', 'serif'],
+            body:    ['Raleway', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Raleway', sans-serif; background: #FAF5FF; color: #4C1D95; }
+    h1, h2, h3 { font-family: 'Lora', serif; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .phone-shadow { filter: drop-shadow(0 40px 60px rgba(139,92,246,0.35)); }
+    .star { color: #FBBF24; }
+    .gradient-text {
+      background: linear-gradient(135deg, #8B5CF6 0%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-glass {
+      background: rgba(250,245,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(139,92,246,0.12);
+    }
+    .feature-card:hover { transform: translateY(-4px); }
+    .screenshot-card:hover { transform: scale(1.03); }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="nav-glass fixed top-4 left-4 right-4 z-50 rounded-2xl px-6 py-3 flex items-center justify-between shadow-sm" role="navigation" aria-label="Main navigation">
+    <a href="#" class="flex items-center gap-2 cursor-pointer" aria-label="HealthApp home">
+      <!-- Logo icon -->
+      <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#8B5CF6"/>
+        <path d="M8 16h4l3-6 4 12 3-8 2 2h2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="font-heading font-semibold text-lg text-ink">HealthApp</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/70">
+      <a href="#features" class="hover:text-primary transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary rounded">Features</a>
+      <a href="#how-it-works" class="hover:text-primary transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary rounded">How it works</a>
+      <a href="#reviews" class="hover:text-primary transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary rounded">Reviews</a>
+    </div>
+    <a href="#download" class="bg-primary text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-primary/90 transition-colors duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+      Download Free
+    </a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="relative min-h-screen flex items-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden" aria-label="Hero">
+    <!-- Background blobs -->
+    <div class="hero-blob w-96 h-96 bg-primary top-10 -left-24" aria-hidden="true"></div>
+    <div class="hero-blob w-72 h-72 bg-cta bottom-20 right-0" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left copy -->
+      <div class="text-center lg:text-left">
+        <span class="inline-block bg-secondary/40 text-primary text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6">
+          #1 Wellness App of 2025
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-ink mb-6">
+          Track Your Health.<br/>
+          <span class="gradient-text">Transform Your Life.</span>
+        </h1>
+        <p class="text-lg text-ink/60 leading-relaxed max-w-lg mx-auto lg:mx-0 mb-10">
+          AI-powered meal tracking, personalized workouts, and real-time health insights — all in one beautiful app.
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10" id="download">
+          <!-- App Store -->
+          <a href="#" class="cursor-pointer flex items-center gap-3 bg-ink text-white px-6 py-3.5 rounded-2xl hover:bg-ink/80 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ink" aria-label="Download on the App Store">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <div class="text-left leading-tight">
+              <div class="text-[10px] opacity-70 uppercase tracking-wide">Download on the</div>
+              <div class="text-base font-semibold">App Store</div>
+            </div>
+          </a>
+          <!-- Play Store -->
+          <a href="#" class="cursor-pointer flex items-center gap-3 bg-cta text-white px-6 py-3.5 rounded-2xl hover:bg-cta/85 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-cta" aria-label="Get it on Google Play">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 23.76c.35.2.76.2 1.12.01l12.54-7.25-2.88-2.88-10.78 10.12zm16.35-9.46L16.9 12.5l2.63-2.63c.5.28.82.81.82 1.44 0 .62-.32 1.16-.82 1.99zm-16.35-9.6L13.96 14.56l-2.88-2.88L1.3.81c-.35.2-.57.57-.57.99v20.48c0 .42.22.79.57.99zm11.96 7.41L3.6 4.98 13.96 10.36l1.18 1.18-1.8-.83z"/></svg>
+            <div class="text-left leading-tight">
+              <div class="text-[10px] opacity-70 uppercase tracking-wide">Get it on</div>
+              <div class="text-base font-semibold">Google Play</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Social proof strip -->
+        <div class="flex items-center gap-3 justify-center lg:justify-start">
+          <div class="flex -space-x-2" aria-hidden="true">
+            <div class="w-8 h-8 rounded-full bg-secondary border-2 border-bg"></div>
+            <div class="w-8 h-8 rounded-full bg-cta/30 border-2 border-bg"></div>
+            <div class="w-8 h-8 rounded-full bg-primary/40 border-2 border-bg"></div>
+            <div class="w-8 h-8 rounded-full bg-secondary/60 border-2 border-bg"></div>
+          </div>
+          <div class="text-sm text-ink/60">
+            <span class="text-yellow-400">★★★★★</span>
+            <span class="ml-1 font-semibold text-ink">4.8</span> · 50,000+ happy users
+          </div>
+        </div>
+      </div>
+
+      <!-- Right — Phone mockup -->
+      <div class="relative flex justify-center lg:justify-end">
+        <div class="phone-shadow relative w-64 sm:w-72">
+          <!-- Phone frame -->
+          <svg viewBox="0 0 280 560" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="App screenshot mockup">
+            <!-- Phone body -->
+            <rect x="2" y="2" width="276" height="556" rx="44" fill="#1a0a3c" stroke="#6d28d9" stroke-width="3"/>
+            <!-- Screen -->
+            <rect x="14" y="14" width="252" height="532" rx="36" fill="#FAF5FF"/>
+            <!-- Notch -->
+            <rect x="105" y="20" width="70" height="22" rx="11" fill="#1a0a3c"/>
+            <!-- App UI inside screen -->
+            <!-- Header bar -->
+            <rect x="14" y="14" width="252" height="70" rx="36" fill="#8B5CF6"/>
+            <rect x="14" y="60" width="252" height="24" fill="#8B5CF6"/>
+            <text x="80" y="54" fill="white" font-size="14" font-family="serif" font-weight="600">Good morning, Greg!</text>
+            <!-- Streak card -->
+            <rect x="30" y="94" width="220" height="80" rx="20" fill="#EDE9FE"/>
+            <text x="50" y="122" fill="#4C1D95" font-size="11" font-family="sans-serif" font-weight="600">7-Day Streak</text>
+            <text x="50" y="140" fill="#8B5CF6" font-size="26" font-family="serif" font-weight="700">🔥 7</text>
+            <rect x="140" y="104" width="90" height="60" rx="14" fill="#8B5CF6"/>
+            <text x="155" y="128" fill="white" font-size="10" font-family="sans-serif">Calories</text>
+            <text x="155" y="148" fill="white" font-size="18" font-family="sans-serif" font-weight="700">1,840</text>
+            <!-- Progress rings placeholder -->
+            <rect x="30" y="186" width="100" height="100" rx="20" fill="#D1FAE5"/>
+            <circle cx="80" cy="236" r="36" stroke="#10B981" stroke-width="8" fill="none" stroke-dasharray="180 226"/>
+            <text x="63" y="241" fill="#065F46" font-size="12" font-family="sans-serif" font-weight="600">72%</text>
+            <rect x="146" y="186" width="104" height="46" rx="14" fill="#EDE9FE"/>
+            <text x="160" y="205" fill="#4C1D95" font-size="9" font-family="sans-serif">Water</text>
+            <text x="160" y="221" fill="#8B5CF6" font-size="14" font-family="sans-serif" font-weight="700">1.8L / 2.5L</text>
+            <rect x="146" y="240" width="104" height="46" rx="14" fill="#FEF3C7"/>
+            <text x="160" y="259" fill="#92400E" font-size="9" font-family="sans-serif">Steps</text>
+            <text x="160" y="276" fill="#D97706" font-size="14" font-family="sans-serif" font-weight="700">8,240</text>
+            <!-- Meals section -->
+            <text x="30" y="308" fill="#4C1D95" font-size="11" font-family="sans-serif" font-weight="600">Today's Meals</text>
+            <rect x="30" y="316" width="220" height="44" rx="14" fill="#F5F3FF"/>
+            <rect x="40" y="326" width="24" height="24" rx="8" fill="#8B5CF6"/>
+            <text x="70" y="340" fill="#4C1D95" font-size="10" font-family="sans-serif" font-weight="500">Breakfast</text>
+            <text x="70" y="354" fill="#7C3AED" font-size="9" font-family="sans-serif">Oatmeal, banana · 420 kcal</text>
+            <rect x="30" y="366" width="220" height="44" rx="14" fill="#F0FDF4"/>
+            <rect x="40" y="376" width="24" height="24" rx="8" fill="#10B981"/>
+            <text x="70" y="390" fill="#065F46" font-size="10" font-family="sans-serif" font-weight="500">Lunch</text>
+            <text x="70" y="404" fill="#059669" font-size="9" font-family="sans-serif">Grilled chicken salad · 580 kcal</text>
+            <!-- Bottom nav -->
+            <rect x="14" y="490" width="252" height="56" rx="0" fill="white"/>
+            <rect x="14" y="546" width="252" height="0" rx="0" fill="white"/>
+            <rect x="14" y="487" width="252" height="2" fill="#EDE9FE"/>
+            <circle cx="65" cy="516" r="12" fill="#8B5CF6"/>
+            <circle cx="140" cy="516" r="8" fill="#EDE9FE"/>
+            <circle cx="215" cy="516" r="8" fill="#EDE9FE"/>
+          </svg>
+          <!-- Floating badges -->
+          <div class="absolute -left-10 top-24 bg-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-2 border border-secondary/30" aria-label="AI Meal detected">
+            <svg class="w-5 h-5 text-cta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>
+              <div class="text-[10px] text-ink/50 font-medium">AI detected</div>
+              <div class="text-xs font-semibold text-ink">Meal logged!</div>
+            </div>
+          </div>
+          <div class="absolute -right-8 bottom-32 bg-white rounded-2xl shadow-xl px-4 py-3 border border-secondary/30" aria-label="Goal reached">
+            <div class="text-[10px] text-ink/50 font-medium mb-0.5">Weekly goal</div>
+            <div class="text-sm font-bold gradient-text">Goal reached!</div>
+            <div class="mt-1.5 h-1.5 w-24 bg-secondary/30 rounded-full overflow-hidden">
+              <div class="h-full w-full bg-gradient-to-r from-primary to-cta rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURES ─── -->
+  <section id="features" class="py-24 px-4 sm:px-6 lg:px-8 bg-white" aria-labelledby="features-heading">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="inline-block bg-secondary/40 text-primary text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">Why HealthApp</span>
+        <h2 id="features-heading" class="text-3xl sm:text-4xl font-bold text-ink mb-4">Everything you need to thrive</h2>
+        <p class="text-ink/60 max-w-xl mx-auto leading-relaxed">From AI meal scanning to personalized coaching — we've built the toolkit for a healthier you.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <article class="feature-card bg-bg rounded-3xl p-8 cursor-pointer transition-all duration-250 shadow-sm hover:shadow-lg border border-secondary/20">
+          <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-ink mb-2">AI Meal Scanner</h3>
+          <p class="text-ink/60 text-sm leading-relaxed">Snap a photo of any meal and instantly get accurate calorie counts and macros powered by Gemini AI.</p>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="feature-card bg-bg rounded-3xl p-8 cursor-pointer transition-all duration-250 shadow-sm hover:shadow-lg border border-secondary/20">
+          <div class="w-12 h-12 bg-cta/10 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg class="w-6 h-6 text-cta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-ink mb-2">Real-time Tracking</h3>
+          <p class="text-ink/60 text-sm leading-relaxed">Monitor calories, macros, hydration, steps, and sleep — all synced live from your wearables.</p>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="feature-card bg-bg rounded-3xl p-8 cursor-pointer transition-all duration-250 shadow-sm hover:shadow-lg border border-secondary/20">
+          <div class="w-12 h-12 bg-yellow-400/10 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg class="w-6 h-6 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-ink mb-2">Smart Reminders</h3>
+          <p class="text-ink/60 text-sm leading-relaxed">Context-aware nudges that adapt to your schedule — never miss a meal log or hydration goal again.</p>
+        </article>
+
+        <!-- Feature 4 -->
+        <article class="feature-card bg-bg rounded-3xl p-8 cursor-pointer transition-all duration-250 shadow-sm hover:shadow-lg border border-secondary/20">
+          <div class="w-12 h-12 bg-pink-400/10 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg class="w-6 h-6 text-pink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-ink mb-2">Personalized Plans</h3>
+          <p class="text-ink/60 text-sm leading-relaxed">Meal plans and workout routines tailored to your goals, dietary restrictions, and fitness level.</p>
+        </article>
+
+        <!-- Feature 5 -->
+        <article class="feature-card bg-bg rounded-3xl p-8 cursor-pointer transition-all duration-250 shadow-sm hover:shadow-lg border border-secondary/20">
+          <div class="w-12 h-12 bg-indigo-400/10 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg class="w-6 h-6 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-ink mb-2">Progress Dashboard</h3>
+          <p class="text-ink/60 text-sm leading-relaxed">Beautiful charts that visualize your trends over days, weeks, and months to keep you motivated.</p>
+        </article>
+
+        <!-- Feature 6 -->
+        <article class="feature-card bg-gradient-to-br from-primary to-cta rounded-3xl p-8 cursor-pointer transition-all duration-250 shadow-sm hover:shadow-lg">
+          <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center mb-5" aria-hidden="true">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-white mb-2">100% Private</h3>
+          <p class="text-white/80 text-sm leading-relaxed">Your health data stays yours. End-to-end encrypted, GDPR compliant, no third-party sharing ever.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section id="how-it-works" class="py-24 px-4 sm:px-6 lg:px-8" aria-labelledby="how-heading">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="inline-block bg-secondary/40 text-primary text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">Simple as 1-2-3</span>
+        <h2 id="how-heading" class="text-3xl sm:text-4xl font-bold text-ink">Start in under 2 minutes</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-primary/30" aria-hidden="true">
+            <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="text-5xl font-bold text-secondary mb-3" aria-hidden="true">01</div>
+          <h3 class="font-heading text-lg font-semibold text-ink mb-2">Create your profile</h3>
+          <p class="text-ink/60 text-sm leading-relaxed">Tell us your goals, dietary preferences, and current activity level.</p>
+        </div>
+
+        <div class="text-center relative">
+          <div class="hidden md:block absolute top-8 -left-8 w-16 h-0.5 bg-gradient-to-r from-primary to-cta" aria-hidden="true"></div>
+          <div class="hidden md:block absolute top-8 -right-8 w-16 h-0.5 bg-gradient-to-r from-cta to-primary" aria-hidden="true"></div>
+          <div class="w-16 h-16 bg-cta rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-cta/30" aria-hidden="true">
+            <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div class="text-5xl font-bold text-secondary mb-3" aria-hidden="true">02</div>
+          <h3 class="font-heading text-lg font-semibold text-ink mb-2">Log with your camera</h3>
+          <p class="text-ink/60 text-sm leading-relaxed">Snap your meals — our AI recognizes food instantly and logs macros automatically.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-gradient-to-br from-primary to-cta rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg" aria-hidden="true">
+            <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="text-5xl font-bold text-secondary mb-3" aria-hidden="true">03</div>
+          <h3 class="font-heading text-lg font-semibold text-ink mb-2">Watch your progress</h3>
+          <p class="text-ink/60 text-sm leading-relaxed">Get weekly insights, celebrate streaks, and hit goals faster with AI-driven coaching.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REVIEWS ─── -->
+  <section id="reviews" class="py-24 px-4 sm:px-6 lg:px-8 bg-white" aria-labelledby="reviews-heading">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="inline-block bg-secondary/40 text-primary text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">Reviews</span>
+        <h2 id="reviews-heading" class="text-3xl sm:text-4xl font-bold text-ink mb-3">50,000+ users love us</h2>
+        <div class="flex items-center justify-center gap-1 mb-2" aria-label="Rating: 4.8 out of 5 stars">
+          <svg class="w-6 h-6 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-6 h-6 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-6 h-6 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-6 h-6 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-6 h-6 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <span class="ml-2 font-bold text-ink">4.8</span>
+          <span class="text-ink/50 text-sm ml-1">/ 5.0</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <blockquote class="bg-bg rounded-3xl p-8 border border-secondary/20 shadow-sm">
+          <div class="flex gap-1 mb-4" aria-label="5 stars" role="img">
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink/70 text-sm leading-relaxed mb-6 italic">"Lost 8kg in 3 months. The AI meal scanner is insane — I just point my phone at my plate and it handles everything."</p>
+          <footer class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-cta flex items-center justify-center text-white font-bold text-sm" aria-hidden="true">SM</div>
+            <div>
+              <div class="font-semibold text-ink text-sm">Sophie M.</div>
+              <div class="text-ink/50 text-xs">Paris, France</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <!-- Review 2 -->
+        <blockquote class="bg-bg rounded-3xl p-8 border border-secondary/20 shadow-sm">
+          <div class="flex gap-1 mb-4" aria-label="5 stars" role="img">
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink/70 text-sm leading-relaxed mb-6 italic">"As a dietitian, I recommend this to every client. The macro breakdown is more accurate than anything I've tested."</p>
+          <footer class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cta to-primary flex items-center justify-center text-white font-bold text-sm" aria-hidden="true">DL</div>
+            <div>
+              <div class="font-semibold text-ink text-sm">Dr. Léa Dupont</div>
+              <div class="text-ink/50 text-xs">Dietitian · Lyon</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <!-- Review 3 -->
+        <blockquote class="bg-bg rounded-3xl p-8 border border-secondary/20 shadow-sm">
+          <div class="flex gap-1 mb-4" aria-label="5 stars" role="img">
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink/70 text-sm leading-relaxed mb-6 italic">"The streak system keeps me accountable. 60 days straight — I've never managed that with any other app!"</p>
+          <footer class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-primary flex items-center justify-center text-white font-bold text-sm" aria-hidden="true">TK</div>
+            <div>
+              <div class="font-semibold text-ink text-sm">Thomas K.</div>
+              <div class="text-ink/50 text-xs">Brussels, Belgium</div>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FINAL CTA ─── -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8" aria-labelledby="cta-heading">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="relative bg-gradient-to-br from-primary via-primary to-cta rounded-3xl p-12 sm:p-16 overflow-hidden shadow-2xl shadow-primary/30">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" aria-hidden="true"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" aria-hidden="true"></div>
+
+        <div class="relative z-10">
+          <h2 id="cta-heading" class="font-heading text-3xl sm:text-4xl font-bold text-white mb-4">Ready to start your journey?</h2>
+          <p class="text-white/80 text-lg mb-10 max-w-xl mx-auto leading-relaxed">Join 50,000+ people who transformed their health with HealthApp. Free forever. No credit card.</p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#" class="cursor-pointer flex items-center gap-3 bg-white text-ink px-8 py-4 rounded-2xl hover:bg-white/90 transition-colors duration-200 font-semibold shadow-lg focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary" aria-label="Download on the App Store">
+              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </a>
+            <a href="#" class="cursor-pointer flex items-center gap-3 bg-white/15 border border-white/30 text-white px-8 py-4 rounded-2xl hover:bg-white/25 transition-colors duration-200 font-semibold focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary" aria-label="Get it on Google Play">
+              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 23.76c.35.2.76.2 1.12.01l12.54-7.25-2.88-2.88-10.78 10.12zm16.35-9.46L16.9 12.5l2.63-2.63c.5.28.82.81.82 1.44 0 .62-.32 1.16-.82 1.99zm-16.35-9.6L13.96 14.56l-2.88-2.88L1.3.81c-.35.2-.57.57-.57.99v20.48c0 .42.22.79.57.99zm11.96 7.41L3.6 4.98 13.96 10.36l1.18 1.18-1.8-.83z"/></svg>
+              Google Play
+            </a>
+          </div>
+
+          <p class="text-white/50 text-xs mt-6">Free · No credit card · Available on iOS & Android</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="bg-ink text-white/70 py-12 px-4 sm:px-6 lg:px-8" role="contentinfo">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="10" fill="#8B5CF6"/>
+            <path d="M8 16h4l3-6 4 12 3-8 2 2h2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="font-heading font-semibold text-white">HealthApp</span>
+        </div>
+
+        <nav class="flex flex-wrap gap-6 text-sm justify-center" aria-label="Footer navigation">
+          <a href="#features" class="hover:text-white transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-white rounded">Features</a>
+          <a href="#reviews" class="hover:text-white transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-white rounded">Reviews</a>
+          <a href="#" class="hover:text-white transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-white rounded">Privacy</a>
+          <a href="#" class="hover:text-white transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-white rounded">Terms</a>
+          <a href="#" class="hover:text-white transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-white rounded">Contact</a>
+        </nav>
+
+        <p class="text-sm">&copy; 2026 HealthApp. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
